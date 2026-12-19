@@ -1,0 +1,130 @@
+/* ============================================================
+   Dialogs: PDF viewer, info sheets (service / doctor), lightbox
+   Themed through CSS variables:
+   --dlg-bg, --dlg-ink, --dlg-muted, --dlg-accent, --dlg-on-accent,
+   --dlg-soft, --dlg-line, --dlg-radius, --dlg-font, --dlg-font-head, --dlg-btn-radius
+   ============================================================ */
+dialog.dlg {
+  --dlg-bg: #ffffff;
+  --dlg-ink: #10241f;
+  --dlg-muted: #5f746e;
+  --dlg-accent: #15805d;
+  --dlg-on-accent: #ffffff;
+  --dlg-soft: #e4f3ec;
+  --dlg-line: rgba(16, 36, 31, 0.12);
+  --dlg-radius: 24px;
+  --dlg-font: inherit;
+  --dlg-font-head: inherit;
+  --dlg-btn-radius: 999px;
+  padding: 0; border: none; color: var(--dlg-ink); background: var(--dlg-bg);
+  border-radius: var(--dlg-radius); width: 100%; max-width: min(920px, calc(100vw - 24px));
+  max-height: min(92vh, 900px); box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.55);
+  font-family: var(--dlg-font); line-height: 1.5; overflow: hidden;
+}
+dialog.dlg::backdrop { background: rgba(5, 16, 14, 0.62); backdrop-filter: blur(6px); }
+dialog.dlg[open] { animation: dlgIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+dialog.dlg * { box-sizing: border-box; }
+
+.dlg__x {
+  appearance: none; cursor: pointer; border: 1px solid var(--dlg-line); background: var(--dlg-bg); color: var(--dlg-ink);
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; line-height: 1;
+  flex: 0 0 auto; transition: background 0.2s, transform 0.2s, border-color 0.2s; z-index: 5;
+}
+.dlg__x:hover { transform: rotate(90deg); border-color: var(--dlg-accent); }
+.dlg__x--float { position: absolute; top: 14px; right: 14px; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.35); }
+
+/* ---------- PDF viewer ---------- */
+dialog.dlg--doc { max-width: min(1120px, calc(100vw - 20px)); height: min(93vh, 960px); }
+dialog.dlg--doc[open] { display: flex; flex-direction: column; }
+.dlg--doc .dlg__inner { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.dlg__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--dlg-line); background: var(--dlg-bg); flex: 0 0 auto;
+}
+.dlg__heading { min-width: 0; }
+.dlg__kicker { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dlg-accent); margin-bottom: 2px; }
+.dlg__title { margin: 0; font-family: var(--dlg-font-head); font-size: clamp(16px, 2vw, 20px); font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dlg__tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.dlg__btn {
+  appearance: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 14px; border-radius: var(--dlg-btn-radius); border: 1px solid var(--dlg-line);
+  background: var(--dlg-bg); color: var(--dlg-ink); font-size: 13px; font-weight: 600; font-family: inherit; white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s, color 0.2s; min-height: 40px;
+}
+.dlg__btn:hover { border-color: var(--dlg-accent); color: var(--dlg-accent); }
+.dlg__btn--primary { background: var(--dlg-accent); border-color: var(--dlg-accent); color: var(--dlg-on-accent); }
+.dlg__btn--primary:hover { color: var(--dlg-on-accent); filter: brightness(1.06); }
+.dlg__frame { flex: 1 1 auto; width: 100%; border: 0; background: #e9edf0; min-height: 0; }
+.dlg__loading { position: absolute; inset: 70px 0 0 0; display: grid; place-items: center; color: var(--dlg-muted); font-size: 14px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.dlg__loading.is-on { opacity: 1; }
+
+/* ---------- info sheet (service / doctor) ---------- */
+dialog.dlg--sheet { max-width: min(980px, calc(100vw - 24px)); }
+.sheet { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); max-height: min(90vh, 820px); }
+.sheet--doctor { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); }
+.sheet__media { position: relative; background: var(--dlg-soft); min-height: 260px; overflow: hidden; }
+.sheet__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sheet--doctor .sheet__media img { object-position: top center; }
+.sheet__body { padding: clamp(20px, 3vw, 38px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.sheet__kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dlg-accent); }
+.sheet__title { margin: 0; font-family: var(--dlg-font-head); font-size: clamp(24px, 3vw, 34px); line-height: 1.1; font-weight: 700; }
+.sheet__role { margin: 0; font-size: 15px; font-weight: 600; color: var(--dlg-accent); }
+.sheet__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--dlg-ink); opacity: 0.86; }
+.sheet__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sheet__tag { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--dlg-soft); color: var(--dlg-accent); }
+.sheet__sched { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--dlg-soft); font-size: 13.5px; line-height: 1.4; }
+.sheet__sched b { display: block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; margin-bottom: 2px; }
+.sheet__sched svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; color: var(--dlg-accent); }
+.sheet__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--dlg-line); }
+.sheet__actions .dlg__btn { padding: 12px 20px; font-size: 14px; min-height: 46px; }
+.sheet__phone { font-size: 13px; color: var(--dlg-muted); margin: 0; }
+.sheet__phone a { color: var(--dlg-accent); font-weight: 700; text-decoration: none; }
+
+/* ---------- image lightbox ---------- */
+dialog.dlg--img { max-width: min(1100px, calc(100vw - 20px)); background: transparent; box-shadow: none; overflow: visible; }
+.dlg--img .dlg__inner { position: relative; display: flex; align-items: center; justify-content: center; }
+.dlg--img img { display: block; max-width: 100%; max-height: 84vh; border-radius: 18px; box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7); background: #111; }
+.dlg--img .dlg__x { position: absolute; top: -14px; right: -10px; background: #fff; }
+.dlg-img__nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: none;
+  background: rgba(255, 255, 255, 0.92); color: #14211e; font-size: 20px; cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+}
+.dlg-img__nav:hover { background: #fff; }
+.dlg-img__nav--prev { left: -8px; }
+.dlg-img__nav--next { right: -8px; }
+.dlg-img__cap { position: absolute; left: 0; right: 0; bottom: -38px; text-align: center; color: rgba(255, 255, 255, 0.92); font-size: 13.5px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 86px; transform: translate(-50%, 20px); z-index: 9999;
+  background: #10241f; color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- reveal on scroll ---------- */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  dialog.dlg[open], .bk__pane { animation: none; }
+}
+
+@media (max-width: 760px) {
+  dialog.dlg { max-height: 94vh; border-radius: 20px; }
+  .dlg__head { flex-wrap: wrap; padding: 12px 12px 12px 16px; }
+  .dlg__tools { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+  .dlg__title { white-space: normal; }
+  .dlg__btn { padding: 9px 12px; font-size: 12.5px; }
+  dialog.dlg--doc { height: 92vh; }
+  .sheet, .sheet--doctor { grid-template-columns: 1fr; max-height: 88vh; overflow-y: auto; }
+  .sheet__media { min-height: 0; height: 220px; position: relative; }
+  .sheet--doctor .sheet__media { height: 260px; }
+  .sheet__body { overflow: visible; padding: 20px 18px 24px; }
+  .sheet__actions .dlg__btn { flex: 1 1 auto; justify-content: center; }
+  .dlg-img__nav--prev { left: 4px; }
+  .dlg-img__nav--next { right: 4px; }
+}
